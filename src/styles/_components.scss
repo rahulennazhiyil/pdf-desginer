@@ -1,0 +1,195 @@
+// ============================================
+// Global Component Styles
+// ============================================
+
+@import 'variables';
+@import 'mixins';
+
+// Buttons
+.btn-primary {
+  @include button-primary;
+}
+
+.btn-secondary {
+  @include button-secondary;
+}
+
+.btn-danger {
+  @include button-danger;
+}
+
+// Form Elements
+.input-field {
+  @include input-field;
+}
+
+textarea.input-field {
+  min-height: 100px;
+  resize: vertical;
+}
+
+select.input-field {
+  appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+  background-position: right 0.75rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+  
+  option {
+    background-color: $dark-800;
+    color: white;
+  }
+}
+
+// Cards & Panels
+.glass-card {
+  @include card-base;
+  @include card-hover;
+}
+
+.glass-panel {
+  @include glass-panel;
+  border-radius: $border-radius-xl;
+  padding: 1rem;
+  box-shadow: $shadow-xl;
+}
+
+// Paper Preview (for PDF preview)
+.paper-preview {
+  background: white;
+  color: $text-dark;
+  border-radius: $border-radius-xl;
+  padding: 3rem;
+  min-height: 800px;
+  box-shadow: $shadow-2xl;
+  transition: $transition-slow;
+  
+  @include custom-scrollbar;
+}
+
+// Terminal/Code Block
+.terminal-block {
+  background: #1e1e1e;
+  border-radius: $border-radius-lg;
+  padding: 1rem;
+  font-family: $font-family-mono;
+  color: #10b981;
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  
+  @include custom-scrollbar;
+}
+
+.terminal-output {
+  color: #9ca3af;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+// Custom Scrollbar Utility Class
+.custom-scrollbar {
+  @include custom-scrollbar;
+}
+
+// Text Gradient Utility
+.text-gradient {
+  @include text-gradient;
+}
+
+// Section Cards (for content blocks)
+.section-card {
+  @include glass-effect(0.7);
+  border-radius: $border-radius-xl;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  border: 1px solid transparent;
+  transition: $transition-base;
+  
+  &:hover {
+    border-color: rgba($primary-500, 0.3);
+    background: rgba($dark-800, 0.8);
+  }
+}
+
+// Icon Buttons
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: $text-muted;
+  border-radius: $border-radius;
+  cursor: pointer;
+  transition: $transition-fast;
+  
+  &:hover {
+    background: rgba($primary-500, 0.2);
+    color: $primary-300;
+  }
+  
+  &.icon-btn-danger:hover {
+    background: rgba($danger, 0.2);
+    color: lighten($danger, 10%);
+  }
+}
+
+// Badge/Chip
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  border-radius: $border-radius-full;
+  background: rgba($primary-500, 0.1);
+  color: $primary-300;
+  border: 1px solid rgba($primary-500, 0.2);
+}
+
+// Divider
+.divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 1rem 0;
+}
+
+.divider-vertical {
+  width: 1px;
+  height: 2rem;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 0.5rem;
+}
+
+// Loading Spinner
+.spinner {
+  display: inline-block;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid rgba($primary-500, 0.2);
+  border-top-color: $primary-500;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Animations
+.card-animation {
+  @include slide-up(0.4s);
+}
+
+.fade-in {
+  @include fade-in;
+}

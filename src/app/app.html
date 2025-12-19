@@ -1,0 +1,261 @@
+<div class="container-fluid min-h-screen py-4 py-md-5">
+  <!-- Header -->
+  <header class="text-center mb-5 position-relative z-10">
+    <div class="d-inline-block position-relative mb-4">
+      <div class="position-absolute top-0 start-0 w-100 h-100 shadow-glow-primary-lg animate-pulse" style="filter: blur(40px); opacity: 0.4;"></div>
+      <h1 class="position-relative display-1 fw-extrabold text-white" style="text-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        PDF Designer
+      </h1>
+    </div>
+    <p class="text-white-50 fs-5 mx-auto fw-medium" style="max-width: 48rem; line-height: 1.75;">
+      Create beautiful, professional PDFs with our advanced block-based editor. 
+      <span class="text-gradient-primary fw-semibold">Drag, drop, and customize.</span>
+    </p>
+  </header>
+
+  <!-- Main Layout: 3 Columns with Bootstrap Grid -->
+  <div class="row g-4">
+    
+    <!-- Left Column: Content Editor -->
+    <div class="col-12 col-lg-3">
+      <div class="glass-card p-4 sticky-top-6 card-animation">
+        <h2 class="h3 fw-bold text-white mb-4 d-flex align-items-center gap-3">
+          <span class="badge bg-primary bg-opacity-25 text-primary fs-4 p-2 rounded">✨</span>
+          <span>Editor Tools</span>
+        </h2>
+
+        <!-- Add Section Buttons -->
+        <div class="d-grid gap-3 mb-4">
+          <button (click)="addQaSection()" class="btn btn-secondary text-start position-relative overflow-hidden">
+            <span class="fs-4 me-3">❓</span>
+            <div class="d-flex flex-column align-items-start">
+              <span class="fw-bold text-white">Q&A Section</span>
+              <small class="text-white-50">Add question & answer pair</small>
+            </div>
+          </button>
+          
+          <button (click)="addTextSection()" class="btn btn-secondary text-start position-relative overflow-hidden">
+            <span class="fs-4 me-3">📝</span>
+            <div class="d-flex flex-column align-items-start">
+              <span class="fw-bold text-white">Text Block</span>
+              <small class="text-white-50">Rich text content area</small>
+            </div>
+          </button>
+          
+          <button (click)="addCodeSection()" class="btn btn-secondary text-start position-relative overflow-hidden">
+            <span class="fs-4 me-3">💻</span>
+            <div class="d-flex flex-column align-items-start">
+              <span class="fw-bold text-white">Code Snippet</span>
+              <small class="text-white-50">Terminal style code block</small>
+            </div>
+          </button>
+        </div>
+
+        <!-- Sections List -->
+        <div class="custom-scrollbar pe-2" style="max-height: calc(100vh - 400px); overflow-y: auto;">
+          @if (contentService.sections().length === 0) {
+            <div class="text-center py-5 border border-2 border-dashed rounded-3" style="border-color: rgba(255,255,255,0.1) !important; background: rgba(0,0,0,0.2);">
+              <div class="fs-1 mb-3 opacity-50">📂</div>
+              <p class="text-white fw-semibold mb-1">Empty Canvas</p>
+              <p class="text-white-50 small mb-0">Add a section to start</p>
+            </div>
+          }
+
+          @for (section of contentService.sections(); track trackBySection($index, section)) { 
+            @switch (section.type) { 
+              @case ('qa') {
+                <app-qa-section
+                  [section]="section"
+                  (onChange)="contentService.updateSection(section.id, section)"
+                  (delete)="deleteSection(section.id)"
+                  (moveUp)="moveSectionUp(section.id)"
+                  (moveDown)="moveSectionDown(section.id)"
+                />
+              } 
+              @case ('text') {
+                <app-text-block
+                  [section]="section"
+                  (onChange)="contentService.updateSection(section.id, section)"
+                  (delete)="deleteSection(section.id)"
+                  (moveUp)="moveSectionUp(section.id)"
+                  (moveDown)="moveSectionDown(section.id)"
+                />
+              } 
+              @case ('code') {
+                <app-code-block
+                  [section]="section"
+                  (onChange)="contentService.updateSection(section.id, section)"
+                  (delete)="deleteSection(section.id)"
+                  (moveUp)="moveSectionUp(section.id)"
+                  (moveDown)="moveSectionDown(section.id)"
+                />
+              } 
+            } 
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Middle Column: Preview -->
+    <div class="col-12 col-lg-6">
+      <div class="sticky-top-6">
+        <div class="glass-panel rounded-3 p-3 mb-3 d-flex justify-content-between align-items-center">
+          <h2 class="h6 mb-0 text-white-50 fw-medium">Live Preview</h2>
+          <div class="d-flex gap-2">
+            <span class="rounded-circle bg-danger bg-opacity-75" style="width: 12px; height: 12px;"></span>
+            <span class="rounded-circle bg-warning bg-opacity-75" style="width: 12px; height: 12px;"></span>
+            <span class="rounded-circle bg-success bg-opacity-75" style="width: 12px; height: 12px;"></span>
+          </div>
+        </div>
+
+        <div class="paper-preview custom-scrollbar" style="max-height: 85vh; overflow-y: auto;">
+          <!-- Header Preview -->
+          @if (pdfSettings().header.title || pdfSettings().header.author || pdfSettings().header.date) {
+            <div class="mb-4 pb-4 border-bottom">
+              @if (pdfSettings().header.title) {
+                <h1 class="display-4 fw-bold mb-3 text-dark" style="line-height: 1.2;">{{ pdfSettings().header.title }}</h1>
+              }
+              <div class="d-flex align-items-center gap-3 text-muted small fw-medium">
+                 @if (pdfSettings().header.author) {
+                  <span class="d-flex align-items-center gap-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="text-secondary" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                    {{ pdfSettings().header.author }}
+                  </span>
+                } 
+                @if (pdfSettings().header.date) {
+                  <span class="d-flex align-items-center gap-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="text-secondary" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                     {{ pdfSettings().header.date }}
+                  </span>
+                }
+              </div>
+            </div>
+          }
+
+          <!-- Content Preview -->
+          @if (contentService.sections().length === 0) {
+            <div class="d-flex flex-column align-items-center justify-center text-muted border border-2 border-dashed rounded-3 py-5" style="height: 400px;">
+              <svg class="mb-4 opacity-50" width="64" height="64" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <p class="fs-5 fw-medium mb-1">Document Preview</p>
+              <p class="small mb-0">Content will appear here as you edit</p>
+            </div>
+          } @else {
+            <div class="vstack gap-4">
+              @for (section of contentService.sections(); track trackBySection($index, section)) {
+                @switch (section.type) { 
+                  @case ('qa') {
+                    <div class="p-3 rounded-3 hover-lift" style="transition: all 0.2s;">
+                      <p class="fw-bold fs-5 mb-2 text-dark border-start border-4 border-primary ps-3">
+                        {{ section.question || 'Your question here...' }}
+                      </p>
+                      <div class="text-dark ps-4 bg-light bg-opacity-50 p-3 rounded" style="line-height: 1.75; text-align: justify;">
+                        {{ section.answer || 'Your answer here...' }}
+                      </div>
+                    </div>
+                  } 
+                  @case ('text') {
+                    <div class="p-3 rounded-3 hover-lift" style="transition: all 0.2s;">
+                      @if (section.title) {
+                        <h3 class="fw-bold fs-4 mb-3 text-dark">{{ section.title }}</h3>
+                      }
+                      <div class="text-dark" style="white-space: pre-wrap; line-height: 1.75;">
+                        {{ section.content || 'Your text here...' }}
+                      </div>
+                    </div>
+                  } 
+                  @case ('code') {
+                    <div class="my-2">
+                       <div class="bg-dark rounded-3 overflow-hidden shadow border border-secondary border-opacity-25">
+                         <div class="d-flex align-items-center gap-2 px-3 py-2 border-bottom border-secondary" style="background: #2d2d2d;">
+                           <div class="d-flex gap-2">
+                             <div class="rounded-circle" style="width: 10px; height: 10px; background: #ff5f56;"></div>
+                             <div class="rounded-circle" style="width: 10px; height: 10px; background: #ffbd2e;"></div>
+                             <div class="rounded-circle" style="width: 10px; height: 10px; background: #27c93f;"></div>
+                           </div>
+                           <span class="text-muted small font-monospace">terminal</span>
+                         </div>
+                        <div class="p-3 font-monospace small" style="line-height: 1.6;">
+                            <div class="text-success" style="white-space: pre-wrap;">{{ section.code ? formatCodePreview(section.code) : '$ your code here...' }}</div>
+                            @if (section.exampleOutput) {
+                                <div class="mt-3 pt-3 border-top border-secondary text-muted" style="white-space: pre-wrap;">{{ section.exampleOutput }}</div>
+                            }
+                        </div>
+                       </div>
+                    </div>
+                  } 
+                } 
+              }
+            </div>
+          }
+
+          <!-- Footer Preview -->
+          @if (pdfSettings().footer.text) {
+            <div class="mt-5 pt-4 border-top text-center">
+              <p class="text-muted text-uppercase small fw-medium mb-0" style="letter-spacing: 0.1em;">{{ pdfSettings().footer.text }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Customization Panel -->
+    <div class="col-12 col-lg-3">
+      <div class="sticky-top-6 vstack gap-4">
+        
+        <!-- Settings Panel -->
+        <app-customization-panel
+          [settings]="pdfSettings()"
+          (onChange)="pdfSettings.set(pdfSettings())"
+        />
+
+        <!-- Generate PDF Section -->
+        <div class="glass-card p-4">
+          <h3 class="h5 fw-semibold mb-4 text-white d-flex align-items-center gap-2">
+            <span class="text-primary">📄</span> Export
+          </h3>
+
+          <div class="vstack gap-3">
+            <div>
+              <label class="form-label text-white-50 small fw-semibold mb-2">Filename</label>
+              <div class="position-relative">
+                <input
+                  type="text"
+                  [(ngModel)]="pdfFilename"
+                  placeholder="my-document.pdf"
+                  class="form-control input-field pe-5"
+                />
+                <span class="position-absolute end-0 top-50 translate-middle-y pe-3 text-muted small font-monospace">.pdf</span>
+              </div>
+            </div>
+
+            <button
+              (click)="generatePdf()"
+              [disabled]="isGenerating() || contentService.sections().length === 0"
+              class="btn btn-primary w-100 py-3 fs-6 fw-bold position-relative overflow-hidden"
+            >
+              @if (isGenerating()) {
+                <span class="d-flex align-items-center justify-content-center gap-2">
+                  <span class="spinner"></span>
+                  <span>Processing...</span>
+                </span>
+              } @else {
+                <span class="d-flex align-items-center justify-content-center gap-2">
+                  <span class="fs-5">⬇️</span>
+                  <span>Download PDF</span>
+                </span>
+              }
+            </button>
+
+            @if (contentService.sections().length === 0) {
+              <p class="text-center small text-muted bg-dark bg-opacity-50 py-2 rounded border border-secondary border-opacity-25 mb-0">
+                ⚠️ Add content to enable generation
+              </p>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,303 @@
+// ============================================
+// Main Stylesheet - PDF Designer
+// ============================================
+
+// Import Google Fonts
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800&display=swap');
+
+// Import Bootstrap
+@import '../node_modules/bootstrap/scss/bootstrap';
+
+// Import Custom SCSS
+@import 'styles/variables';
+@import 'styles/mixins';
+@import 'styles/components';
+@import 'styles/utilities';
+
+// ============================================
+// Global Styles
+// ============================================
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-family-body;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  color: $text-primary;
+  background: $dark-950;
+  min-height: 100vh;
+  overflow-x: hidden;
+  
+  // Radial gradient background
+  background: radial-gradient(circle at top right, #1e1b4b 0%, transparent 40%),
+              radial-gradient(circle at bottom left, #0f172a 0%, transparent 40%),
+              $dark-950;
+  
+  // Text selection
+  ::selection {
+    background: rgba($primary-500, 0.3);
+    color: $primary-200;
+  }
+}
+
+// ============================================
+// Typography
+// ============================================
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-family-display;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  color: $text-primary;
+  margin-bottom: 0.5em;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: $font-weight-extrabold;
+  
+  @include media-breakpoint-up(md) {
+    font-size: 3rem;
+  }
+  
+  @include media-breakpoint-up(lg) {
+    font-size: 3.5rem;
+  }
+}
+
+h2 {
+  font-size: 1.75rem;
+  
+  @include media-breakpoint-up(md) {
+    font-size: 2rem;
+  }
+}
+
+h3 {
+  font-size: 1.25rem;
+  
+  @include media-breakpoint-up(md) {
+    font-size: 1.5rem;
+  }
+}
+
+h4 {
+  font-size: 1.125rem;
+}
+
+p {
+  margin-bottom: 1em;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $text-secondary;
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+// ============================================
+// Links
+// ============================================
+
+a {
+  color: $primary-400;
+  text-decoration: none;
+  transition: $transition-fast;
+  
+  &:hover {
+    color: $primary-300;
+    text-decoration: underline;
+  }
+}
+
+// ============================================
+// Custom Scrollbar (Global)
+// ============================================
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $dark-900;
+  border-radius: $border-radius-full;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $dark-700;
+  border-radius: $border-radius-full;
+  transition: $transition-fast;
+  
+  &:hover {
+    background: $dark-600;
+  }
+}
+
+// ============================================
+// Bootstrap Overrides
+// ============================================
+
+// Container max-width
+.container-fluid {
+  max-width: 1920px;
+}
+
+// Grid gutters
+.row {
+  --bs-gutter-x: 2rem;
+  --bs-gutter-y: 2rem;
+  
+  @include media-breakpoint-down(md) {
+    --bs-gutter-x: 1rem;
+    --bs-gutter-y: 1rem;
+  }
+}
+
+// Form controls
+.form-control,
+.form-select {
+  @include input-field;
+}
+
+// Buttons
+.btn {
+  @include button-base;
+}
+
+.btn-primary {
+  @include button-primary;
+}
+
+.btn-secondary {
+  @include button-secondary;
+}
+
+.btn-danger {
+  @include button-danger;
+}
+
+// Cards
+.card {
+  @include card-base;
+}
+
+// ============================================
+// Utility Classes
+// ============================================
+
+.min-h-screen {
+  min-height: 100vh;
+}
+
+.max-w-full {
+  max-width: 100%;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.h-full {
+  height: 100%;
+}
+
+// Flexbox utilities
+.d-flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.d-flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// Text utilities
+.text-white {
+  color: white !important;
+}
+
+.text-muted {
+  color: $text-muted !important;
+}
+
+// ============================================
+// Animations
+// ============================================
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ============================================
+// Print Styles
+// ============================================
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  
+  .glass-card,
+  .glass-panel {
+    background: white;
+    border: 1px solid #e5e7eb;
+  }
+  
+  .btn,
+  button {
+    display: none;
+  }
+}

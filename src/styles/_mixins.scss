@@ -1,0 +1,217 @@
+// ============================================
+// Reusable SCSS Mixins
+// ============================================
+
+@import 'variables';
+
+// Glassmorphism Effect
+@mixin glass-effect($opacity: 0.4, $blur: 12px) {
+  background: rgba($dark-800, $opacity);
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@mixin glass-panel($opacity: 0.6, $blur: 20px) {
+  background: rgba($dark-900, $opacity);
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+// Button Mixins
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  line-height: 1.5;
+  border-radius: $border-radius-lg;
+  border: none;
+  cursor: pointer;
+  transition: $transition-base;
+  text-decoration: none;
+  
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba($primary-500, 0.3);
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@mixin button-primary {
+  @include button-base;
+  background: linear-gradient(135deg, $primary-600 0%, $primary-500 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba($primary-500, 0.2);
+  
+  &:hover:not(:disabled) {
+    box-shadow: 0 6px 16px rgba($primary-500, 0.4);
+    transform: translateY(-2px);
+  }
+  
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+@mixin button-secondary {
+  @include button-base;
+  background: $dark-800;
+  color: $text-secondary;
+  border: 1px solid $dark-600;
+  
+  &:hover:not(:disabled) {
+    background: $dark-700;
+    color: white;
+    border-color: $dark-500;
+  }
+}
+
+@mixin button-danger {
+  @include button-base;
+  background: rgba($danger, 0.1);
+  color: lighten($danger, 10%);
+  border: 1px solid rgba($danger, 0.2);
+  
+  &:hover:not(:disabled) {
+    background: rgba($danger, 0.2);
+    color: lighten($danger, 5%);
+    border-color: rgba($danger, 0.5);
+  }
+}
+
+// Card Mixins
+@mixin card-base {
+  @include glass-effect(0.7);
+  border-radius: $border-radius-2xl;
+  padding: 1.5rem;
+  box-shadow: $shadow-lg;
+  transition: $transition-base;
+}
+
+@mixin card-hover {
+  &:hover {
+    background: rgba($dark-800, 0.8);
+    box-shadow: $shadow-xl;
+  }
+}
+
+// Form Input Mixin
+@mixin input-field {
+  width: 100%;
+  background: rgba($dark-900, 0.8);
+  border: 1px solid $dark-600;
+  border-radius: $border-radius-lg;
+  padding: 0.75rem 1rem;
+  color: white;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  transition: $transition-base;
+  
+  &::placeholder {
+    color: $text-muted;
+  }
+  
+  &:focus {
+    outline: none;
+    border-color: $primary-400;
+    box-shadow: 0 0 0 3px rgba($primary-400, 0.1);
+    background: rgba($dark-900, 0.95);
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// Scrollbar Mixin
+@mixin custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: $dark-900;
+    border-radius: $border-radius-full;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: $dark-700;
+    border-radius: $border-radius-full;
+    transition: $transition-fast;
+    
+    &:hover {
+      background: $dark-600;
+    }
+  }
+}
+
+// Text Gradient Mixin
+@mixin text-gradient($from: $primary-400, $to: $primary-600) {
+  background: linear-gradient(135deg, $from 0%, $to 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// Responsive Breakpoint Mixins
+@mixin media-breakpoint-up($breakpoint) {
+  @if map-has-key($grid-breakpoints, $breakpoint) {
+    $min: map-get($grid-breakpoints, $breakpoint);
+    @if $min != 0 {
+      @media (min-width: $min) {
+        @content;
+      }
+    } @else {
+      @content;
+    }
+  }
+}
+
+@mixin media-breakpoint-down($breakpoint) {
+  @if map-has-key($grid-breakpoints, $breakpoint) {
+    $max: map-get($grid-breakpoints, $breakpoint) - 1px;
+    @media (max-width: $max) {
+      @content;
+    }
+  }
+}
+
+// Animation Mixins
+@mixin fade-in($duration: 0.3s) {
+  animation: fadeIn $duration ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@mixin slide-up($duration: 0.3s) {
+  animation: slideUp $duration ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
