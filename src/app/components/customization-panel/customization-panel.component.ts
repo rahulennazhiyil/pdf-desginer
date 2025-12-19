@@ -224,6 +224,90 @@ import { PdfSettings } from '../../models/content.models';
             />
             <label for="showPageNumbers" class="text-sm text-slate-200 font-medium">Show page numbers</label>
           </div>
+
+          <!-- Header Image/Logo -->
+          <div class="mt-4 pt-4 border-t border-white/10">
+            <label class="block text-sm font-semibold text-slate-200 mb-3">Header Image</label>
+            
+            <!-- Image Preview (if uploaded) -->
+            <div *ngIf="settings.header.logo" class="mb-3 p-3 bg-dark-950/50 rounded-lg border border-dark-700">
+              <div class="flex items-center gap-3">
+                <img 
+                  [src]="settings.header.logo.dataUrl" 
+                  [alt]="'Header logo'"
+                  [style.max-width.px]="settings.header.logo.width || 50"
+                  class="max-h-12 object-contain"
+                />
+                <button
+                  type="button"
+                  (click)="removeHeaderLogo()"
+                  class="ml-auto px-3 py-1.5 text-xs font-medium text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded transition-colors"
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+
+            <!-- File Upload -->
+            <div class="space-y-3">
+              <input
+                type="file"
+                accept="image/*"
+                (change)="onHeaderLogoChange($event)"
+                class="text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-medium file:bg-primary-600 file:text-white hover:file:bg-primary-700 file:cursor-pointer cursor-pointer"
+              />
+              <p class="text-[10px] text-slate-500">PNG, JPG, GIF. Max 5MB.</p>
+            </div>
+
+            <!-- Alignment Controls (shown only when image is uploaded) -->
+            <div *ngIf="settings.header.logo" class="mt-3 space-y-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-400 mb-2">Alignment</label>
+                <div class="flex bg-dark-950/50 p-1 rounded-lg border border-dark-700">
+                  <button 
+                    type="button"
+                    (click)="settings.header.logo.alignment = 'left'; onChange.emit()"
+                    [class.bg-primary-600]="settings.header.logo.alignment === 'left'"
+                    [class.text-white]="settings.header.logo.alignment === 'left'"
+                    [class.text-slate-400]="settings.header.logo.alignment !== 'left'"
+                    class="flex-1 py-1.5 text-xs font-medium rounded transition-all duration-200"
+                  >Left</button>
+                  <button 
+                    type="button"
+                    (click)="settings.header.logo.alignment = 'center'; onChange.emit()"
+                    [class.bg-primary-600]="settings.header.logo.alignment === 'center'"
+                    [class.text-white]="settings.header.logo.alignment === 'center'"
+                    [class.text-slate-400]="settings.header.logo.alignment !== 'center'"
+                    class="flex-1 py-1.5 text-xs font-medium rounded transition-all duration-200"
+                  >Center</button>
+                  <button 
+                    type="button"
+                    (click)="settings.header.logo.alignment = 'right'; onChange.emit()"
+                    [class.bg-primary-600]="settings.header.logo.alignment === 'right'"
+                    [class.text-white]="settings.header.logo.alignment === 'right'"
+                    [class.text-slate-400]="settings.header.logo.alignment !== 'right'"
+                    class="flex-1 py-1.5 text-xs font-medium rounded transition-all duration-200"
+                  >Right</button>
+                </div>
+              </div>
+
+              <!-- Width Slider -->
+              <div>
+                <div class="flex justify-between mb-2">
+                  <label class="text-xs font-medium text-slate-400">Width</label>
+                  <span class="text-xs text-primary-300 font-mono font-bold">{{ settings.header.logo.width || 50 }}px</span>
+                </div>
+                <input
+                  type="range"
+                  [(ngModel)]="settings.header.logo.width"
+                  (ngModelChange)="onChange.emit()"
+                  min="20"
+                  max="200"
+                  class="w-full accent-primary-500 h-1 bg-dark-700 rounded-lg appearance-none cursor-pointer"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -290,6 +374,11 @@ export class CustomizationPanelComponent {
       };
       this.onChange.emit();
     }
+  }
+
+  removeHeaderLogo(): void {
+    this.settings.header.logo = undefined;
+    this.onChange.emit();
   }
 
   async onFooterLogoChange(event: Event): Promise<void> {

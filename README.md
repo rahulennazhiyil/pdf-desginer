@@ -7,20 +7,22 @@ A modern, client-side Angular application for creating custom content (Q&A secti
 - **Dynamic Content Editor**: Add Q&A sections, text blocks, and code snippets with syntax highlighting
 - **Real-time Preview**: See your content formatted as it will appear in the PDF
 - **PDF Customization**:
-  - Custom headers with logo, title, author, and date
+  - Custom headers with **image upload**, title, author, and date
+  - Header image alignment (left, center, right) and width control
   - Custom footers with logo and text
-  - Background colors
+  - Background colors, gradients, and images
   - Font family and size selection
   - Page margins and orientation
   - Automatic page numbering
 - **Code Block Styling**: Terminal-style code blocks with dark background and monospace font
 - **Client-side Generation**: All PDF generation happens in the browser - no backend required
+- **Modern UI**: Beautiful dark theme with glassmorphism effects and smooth animations
 
 ## Tech Stack
 
 - **Angular** (latest version with standalone components)
 - **TypeScript**
-- **Tailwind CSS** for styling
+- **Bootstrap 5** with custom SCSS for styling
 - **pdfmake** for client-side PDF generation
 - **Angular Signals** for reactive state management
 
@@ -79,9 +81,13 @@ The build artifacts will be stored in the `dist/` directory.
 
 Use the right sidebar to customize:
 
-- **Header**: Add title, author, date, and logo
+- **Header**:
+  - Upload a logo/image (PNG, JPG, GIF - max 5MB)
+  - Adjust image alignment (left, center, right)
+  - Control image width (20-200px)
+  - Add title, author, and date
 - **Footer**: Add custom text and logo
-- **Background**: Set background color
+- **Background**: Set solid color, gradient, or background image
 - **General Settings**: Choose font, size, margins, and orientation
 
 ### Generating PDF
@@ -110,7 +116,12 @@ src/
 │   │   └── pdf-generation.service.ts  # PDF generation logic
 │   ├── app.ts                    # Main app component
 │   └── app.html                  # Main template
-├── styles.css                    # Global styles
+├── styles/
+│   ├── _variables.scss           # Design tokens
+│   ├── _mixins.scss              # Reusable SCSS mixins
+│   ├── _components.scss          # Component styles
+│   └── _utilities.scss           # Utility classes
+├── styles.scss                   # Main stylesheet
 └── main.ts                       # Application entry point
 ```
 
@@ -127,12 +138,14 @@ Code blocks are rendered with terminal-style formatting:
 
 ### Custom Fonts
 
-The application uses pdfmake's built-in fonts:
+The application uses pdfmake's built-in Roboto font for all PDF output. While the preview supports multiple font families (Roboto, Arial, Courier New, Times New Roman) for visual preference, all PDFs are generated using Roboto to ensure consistent rendering without requiring custom font files.
 
-- Roboto (default)
-- Helvetica (Arial)
-- Courier (Courier New)
-- Times (Times New Roman)
+To add support for additional fonts in PDF output, you would need to:
+
+1. Obtain .ttf font files
+2. Convert them to base64
+3. Add them to pdfMake's Virtual File System (VFS)
+4. Update the font mapping in `pdf-generation.service.ts`
 
 ### Image Handling
 

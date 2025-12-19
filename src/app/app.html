@@ -108,10 +108,29 @@
           </div>
         </div>
 
-        <div class="paper-preview custom-scrollbar" style="max-height: 85vh; overflow-y: auto;">
+        <div class="paper-preview custom-scrollbar" 
+             [style.max-height]="'85vh'" 
+             [style.overflow-y]="'auto'" 
+             [style.font-family]="pdfSettings().general.fontFamily" 
+             [style.font-size.px]="pdfSettings().general.fontSize"
+             [style.background-color]="pdfSettings().background.type === 'solid' ? pdfSettings().background.color : 'white'">
           <!-- Header Preview -->
-          @if (pdfSettings().header.title || pdfSettings().header.author || pdfSettings().header.date) {
+          @if (pdfSettings().header.logo || pdfSettings().header.title || pdfSettings().header.author || pdfSettings().header.date) {
             <div class="mb-4 pb-4 border-bottom">
+              <!-- Header Image/Logo -->
+              @if (pdfSettings().header.logo) {
+                <div class="mb-3" 
+                     [style.text-align]="pdfSettings().header.logo?.alignment">
+                  <img 
+                    [src]="pdfSettings().header.logo?.dataUrl" 
+                    [alt]="'Header logo'"
+                    [style.width.px]="pdfSettings().header.logo?.width || 50"
+                    style="max-height: 100px; object-fit: contain;"
+                  />
+                </div>
+              }
+              
+              <!-- Header Text -->
               @if (pdfSettings().header.title) {
                 <h1 class="display-4 fw-bold mb-3 text-dark" style="line-height: 1.2;">{{ pdfSettings().header.title }}</h1>
               }

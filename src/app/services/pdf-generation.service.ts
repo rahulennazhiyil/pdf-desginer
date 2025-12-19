@@ -86,14 +86,13 @@ export class PdfGenerationService {
         },
         question: {
           fontSize: settings.general.fontSize + 2,
-          bold: true,
           margin: [0, 5, 0, 5]
         },
         answer: {
           margin: [0, 0, 0, 10]
         },
         code: {
-          font: 'Courier',
+          font: 'Roboto',
           fontSize: settings.general.fontSize - 1,
         }
       }
@@ -369,15 +368,11 @@ export class PdfGenerationService {
 
   /**
    * Map font family names to pdfMake font names
+   * Note: pdfMake only includes Roboto by default in its VFS
    */
   private mapFontFamily(fontFamily: string): string {
-    const fontMap: { [key: string]: string } = {
-      'Roboto': 'Roboto',
-      'Arial': 'Helvetica',
-      'Courier New': 'Courier',
-      'Times New Roman': 'Times'
-    };
-
-    return fontMap[fontFamily] || 'Roboto';
+    // pdfMake only includes Roboto font by default
+    // All other fonts would require custom font files to be added to VFS
+    return 'Roboto';
   }
 }
